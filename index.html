@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>9장 연습문제</title>
+</head>
+<body>
+
+    <h2>9장 과제 제출</h2>
+
+    <div>
+        <p>16번 문제: 센티미터 변환</p>
+        <button onclick="ex16()">실행</button>
+    </div>
+
+    <hr>
+
+    <div>
+        <p>17번 문제: 원기둥 부피</p>
+        <button onclick="ex17()">실행</button>
+    </div>
+
+    <hr>
+
+    <div>
+        <p>18번 문제: 자릿수 분리</p>
+        <button onclick="ex18()">실행</button>
+    </div>
+
+    <hr>
+
+    <div id="out" style="margin-top: 20px;"></div>
+
+    <script>
+        function show(text) {
+            document.getElementById('out').innerHTML = text;
+        }
+
+        function ex16() {
+            let cm = parseFloat(prompt("cm 입력", "0"));
+            if (isNaN(cm)) return;
+            
+            let total = cm / 2.54;
+            let ft = Math.floor(total / 12);
+            let inch = total % 12;
+
+            show(cm + "cm = " + ft + "피트 " + inch.toFixed(2) + "인치");
+        }
+
+        function ex17() {
+            let r = parseFloat(prompt("반지름 입력"));
+            let h = parseFloat(prompt("높이 입력"));
+            if (isNaN(r) || isNaN(h)) return;
+
+            let v = r * r * Math.PI * h;
+
+            show("반지름: " + r + ", 높이: " + h + "<br>부피: " + v.toFixed(2));
+        }
+
+        function ex18() {
+            let val = prompt("네 자리 정수 입력", "");
+            let n = parseInt(val);
+            if (isNaN(n)) return;
+
+            let thousand = parseInt(n / 1000);
+            let hundred = parseInt((n % 1000) / 100);
+            let ten = parseInt((n % 100) / 10);
+            let one = n % 10;
+
+            show("천의 자리: " + thousand + "<br>" + 
+                 "백의 자리: " + hundred + "<br>" + 
+                 "십의 자리: " + ten + "<br>" + 
+                 "일의 자리: " + one);
+        }
+    </script>
+
+</body>
+</html>
